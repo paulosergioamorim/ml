@@ -264,20 +264,20 @@ assert np.allclose(
 # Retorne a matriz n x n em que o elemento (i, j) vale (i + 1) * (j + 1),
 # sem loops.
 def multiplication_table(n):
-    pass
+    xs = np.arange(1, n+1)
+    return xs[None, :] * xs[:, None]
 
-
-# assert np.array_equal(
-#     multiplication_table(3),
-#     [[1, 2, 3],
-#      [2, 4, 6],
-#      [3, 6, 9]],
-# )
-# assert np.array_equal(
-#     multiplication_table(2),
-#     [[1, 2],
-#      [2, 4]],
-# )
+assert np.array_equal(
+    multiplication_table(3),
+    [[1, 2, 3],
+     [2, 4, 6],
+     [3, 6, 9]],
+)
+assert np.array_equal(
+    multiplication_table(2),
+    [[1, 2],
+     [2, 4]],
+)
 
 
 # 13. Distancias entre pares de pontos
